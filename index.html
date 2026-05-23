@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>논문 요약 관리</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #f9f8f5;
+    --surface: #ffffff;
+    --surface2: #f1efe8;
+    --border: rgba(0,0,0,0.1);
+    --border2: rgba(0,0,0,0.18);
+    --text: #1a1a1a;
+    --text2: #5f5e5a;
+    --text3: #999;
+    --accent: #3c3489;
+    --accent-bg: #eeedfe;
+    --accent-text: #3c3489;
+    --danger: #a32d2d;
+    --danger-bg: #fcebeb;
+    --success: #3b6d11;
+    --radius: 10px;
+    --radius-sm: 6px;
+  }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  header {
+    background: var(--surface);
+    border-bottom: 0.5px solid var(--border);
+    padding: 0 24px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  header h1 { font-size: 15px; font-weight: 500; }
+  .tab-row {
+    display: flex;
+    gap: 4px;
+  }
+  .tab {
+    font-size: 13px;
+    padding: 6px 14px;
+    border-radius: var(--radius-sm);
+    border: 0.5px solid transparent;
+    cursor: pointer;
+    background: none;
+    color: var(--text2);
+    font-family: inherit;
+    transition: background 0.15s;
+  }
+  .tab:hover { background: var(--surface2); }
+  .tab.active {
+    background: var(--accent-bg);
+    color: var(--accent-text);
+    border-color: rgba(83,74,183,0.2);
+    font-weight: 500;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 24px 16px; }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .stat {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    text-align: center;
+  }
+  .stat-num { font-size: 24px; font-weight: 500; }
+  .stat-label { font-size: 11px; color: var(--text3); margin-top: 2px; }
+  .search-box {
+    width: 100%;
+    padding: 10px 14px;
+    border: 0.5px solid var(--border2);
+    border-radius: var(--radius);
+    font-size: 13px;
+    font-family: inherit;
+    background: var(--surface);
+    color: var(--text);
+    margin-bottom: 16px;
+    outline: none;
+  }
+  .search-box:focus { border-color: var(--accent); }
+  .paper-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 10px;
+    transition: border-color 0.15s;
+  }
+  .paper-card:hover { border-color: var(--border2); }
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .card-title { font-size: 14px; font-weight: 500; flex: 1; }
+  .card-meta { font-size: 11px; color: var(--text3); margin-top: 3px; }
+  .card-actions { display: flex; gap: 6px; flex-shrink: 0; }
+  .btn-icon {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    border: 0.5px solid var(--border2);
+    background: none;
+    color: var(--text2);
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.15s;
+  }
+  .btn-icon:hover { background: var(--surface2); }
+  .btn-icon.danger { color: var(--danger); border-color: rgba(163,45,45,0.25); }
+  .btn-icon.danger:hover { background: var(--danger-bg); }
+  .btn-icon.primary { background: var(--accent-bg); color: var(--accent-text); border-color: rgba(83,74,183,0.2); }
+  .tags { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 4px; }
+  .tag {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 99px;
+    background: var(--surface2);
+    color: var(--text2);
+  }
+  .summary-box {
+    margin-top: 10px;
+    background: var(--surface2);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    font-size: 12px;
+    color: var(--text2);
+    line-height: 1.7;
+  }
+  .card-date { font-size: 11px; color: var(--text3); margin-top: 8px; }
+  .empty {
+    text-align: center;
+    padding: 48px 16px;
+    color: var(--text3);
+    font-size: 13px;
+  }
+  .empty-icon { font-size: 32px; margin-bottom: 10px; }
+  .form-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+  .form-label {
+    font-size: 11px;
+    color: var(--text2);
+    margin-top: 14px;
+    margin-bottom: 4px;
+  }
+  .form-label:first-child { margin-top: 0; }
+  input[type=text], input[type=number], input[type=url], textarea {
+    width: 100%;
+    padding: 8px 12px;
+    border: 0.5px solid var(--border2);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-family: inherit;
+    background: var(--surface);
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  input:focus, textarea:focus { border-color: var(--accent); }
+  textarea { resize: vertical; min-height: 100px; line-height: 1.6; }
+  .form-row { display: flex; gap: 10px; }
+  .form-row > * { flex: 1; }
+  .btn-row { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+  .btn-main {
+    padding: 9px 18px;
+    border-radius: var(--radius-sm);
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    font-size: 13px;
+    font-family: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  .btn-main:hover { opacity: 0.85; }
+  .btn-main:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-sub {
+    padding: 9px 18px;
+    border-radius: var(--radius-sm);
+    border: 0.5px solid var(--border2);
+    background: none;
+    color: var(--text2);
+    font-size: 13px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .btn-sub:hover { background: var(--surface2); }
+  .status-msg { font-size: 12px; margin-top: 10px; color: var(--text2); }
+  .status-msg.ok { color: var(--success); }
+  .status-msg.err { color: var(--danger); }
+  @media (max-width: 480px) {
+    .stat-grid { grid-template-columns: repeat(3, 1fr); }
+    .card-actions { flex-direction: column; }
+    .form-row { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>📄 논문 요약 관리</h1>
+  <div class="tab-row">
+    <button class="tab active" onclick="switchTab('list')" id="tab-list">목록</button>
+    <button class="tab" onclick="switchTab('add')" id="tab-add">논문 추가</button>
+  </div>
+</header>
+
+<main>
+  <div id="view-list">
+    <div class="stat-grid" id="stats"></div>
+    <input class="search-box" id="search-input" placeholder="제목, 저자, 태그 검색..." oninput="renderList()" />
+    <div id="paper-list"></div>
+  </div>
+
+  <div id="view-add" style="display:none;">
+    <div class="form-card">
+      <div class="form-label">제목 *</div>
+      <input type="text" id="f-title" placeholder="논문 제목을 입력하세요" />
+
+      <div class="form-row">
+        <div>
+          <div class="form-label">저자</div>
+          <input type="text" id="f-author" placeholder="Kim et al." />
+        </div>
+        <div>
+          <div class="form-label">연도</div>
+          <input type="number" id="f-year" placeholder="2024" style="width:100%;" />
+        </div>
+      </div>
+
+      <div class="form-label">태그 (쉼표로 구분)</div>
+      <input type="text" id="f-tags" placeholder="머신러닝, NLP, 딥러닝" />
+
+      <div class="form-label">Google Drive 링크</div>
+      <input type="url" id="f-link" placeholder="https://drive.google.com/..." />
+
+      <div class="form-label">요약</div>
+      <textarea id="f-summary" placeholder="요약을 직접 입력하거나, 아래 AI 요약 생성 버튼을 눌러보세요."></textarea>
+
+      <div class="btn-row">
+        <button class="btn-sub" onclick="generateSummary()" id="btn-gen">✦ AI 요약 생성</button>
+        <button class="btn-main" onclick="savePaper()">저장</button>
+        <button class="btn-sub" onclick="cancelEdit()">취소</button>
+      </div>
+      <div class="status-msg" id="gen-status"></div>
+    </div>
+  </div>
+</main>
+
+<script>
+const DB_KEY = 'paper-manager-v1';
+let papers = [];
+let editId = null;
+
+function load() {
+  try { papers = JSON.parse(localStorage.getItem(DB_KEY) || '[]'); } catch(e) { papers = []; }
+  renderList(); renderStats();
+}
+
+function save() {
+  localStorage.setItem(DB_KEY, JSON.stringify(papers));
+}
+
+function switchTab(t) {
+  document.getElementById('view-list').style.display = t === 'list' ? '' : 'none';
+  document.getElementById('view-add').style.display = t === 'add' ? '' : 'none';
+  document.getElementById('tab-list').className = 'tab' + (t === 'list' ? ' active' : '');
+  document.getElementById('tab-add').className = 'tab' + (t === 'add' ? ' active' : '');
+  if (t === 'add' && !editId) clearForm();
+}
+
+function clearForm() {
+  editId = null;
+  ['f-title','f-author','f-year','f-tags','f-link','f-summary'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('gen-status').textContent = '';
+}
+
+function cancelEdit() {
+  clearForm();
+  switchTab('list');
+}
+
+function renderStats() {
+  const tags = new Set(papers.flatMap(p => p.tags));
+  const withLink = papers.filter(p => p.link).length;
+  document.getElementById('stats').innerHTML = `
+    <div class="stat"><div class="stat-num">${papers.length}</div><div class="stat-label">총 논문</div></div>
+    <div class="stat"><div class="stat-num">${tags.size}</div><div class="stat-label">태그 수</div></div>
+    <div class="stat"><div class="stat-num">${withLink}</div><div class="stat-label">PDF 연결됨</div></div>
+  `;
+}
+
+function renderList() {
+  const q = document.getElementById('search-input').value.toLowerCase();
+  const filtered = papers.filter(p =>
+    !q ||
+    p.title.toLowerCase().includes(q) ||
+    (p.author || '').toLowerCase().includes(q) ||
+    p.tags.some(t => t.toLowerCase().includes(q))
+  );
+  const el = document.getElementById('paper-list');
+  if (!filtered.length) {
+    el.innerHTML = `<div class="empty"><div class="empty-icon">🗂️</div>${papers.length ? '검색 결과가 없습니다.' : '아직 저장된 논문이 없어요.<br>논문 추가 탭에서 시작해보세요!'}</div>`;
+    return;
+  }
+  el.innerHTML = filtered.map(p => `
+    <div class="paper-card">
+      <div class="card-top">
+        <div>
+          <div class="card-title">${p.title}</div>
+          <div class="card-meta">${[p.author, p.year].filter(Boolean).join(' · ')}</div>
+        </div>
+        <div class="card-actions">
+          ${p.link ? `<button class="btn-icon primary" onclick="window.open('${p.link}','_blank')">PDF 열기</button>` : ''}
+          <button class="btn-icon" onclick="editPaper('${p.id}')">수정</button>
+          <button class="btn-icon danger" onclick="deletePaper('${p.id}')">삭제</button>
+        </div>
+      </div>
+      <div class="tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+      ${p.summary ? `<div class="summary-box">${p.summary.replace(/\n/g,'<br>')}</div>` : ''}
+      <div class="card-date">${p.date}</div>
+    </div>
+  `).join('');
+}
+
+function savePaper() {
+  const title = document.getElementById('f-title').value.trim();
+  if (!title) { alert('제목을 입력해주세요.'); return; }
+  const tags = document.getElementById('f-tags').value.split(',').map(t => t.trim()).filter(Boolean);
+  const paper = {
+    id: editId || Date.now().toString(),
+    title,
+    author: document.getElementById('f-author').value.trim(),
+    year: document.getElementById('f-year').value.trim(),
+    tags,
+    link: document.getElementById('f-link').value.trim(),
+    summary: document.getElementById('f-summary').value.trim(),
+    date: new Date().toLocaleDateString('ko-KR')
+  };
+  if (editId) {
+    papers = papers.map(p => p.id === editId ? paper : p);
+  } else {
+    papers.unshift(paper);
+  }
+  save(); renderStats(); clearForm(); switchTab('list'); renderList();
+}
+
+function editPaper(id) {
+  const p = papers.find(x => x.id === id);
+  if (!p) return;
+  editId = id;
+  document.getElementById('f-title').value = p.title;
+  document.getElementById('f-author').value = p.author || '';
+  document.getElementById('f-year').value = p.year || '';
+  document.getElementById('f-tags').value = p.tags.join(', ');
+  document.getElementById('f-link').value = p.link || '';
+  document.getElementById('f-summary').value = p.summary || '';
+  switchTab('add');
+}
+
+function deletePaper(id) {
+  if (!confirm('정말 삭제하시겠습니까?')) return;
+  papers = papers.filter(p => p.id !== id);
+  save(); renderStats(); renderList();
+}
+
+async function generateSummary() {
+  const title = document.getElementById('f-title').value.trim();
+  const author = document.getElementById('f-author').value.trim();
+  if (!title) { alert('먼저 제목을 입력해주세요.'); return; }
+  const status = document.getElementById('gen-status');
+  const btn = document.getElementById('btn-gen');
+  status.className = 'status-msg';
+  status.textContent = '⏳ AI 요약 생성 중...';
+  btn.disabled = true;
+  try {
+    const prompt = `다음 논문을 한국어로 간결하게 요약해주세요.\n제목: ${title}${author ? '\n저자: ' + author : ''}\n\n아래 항목으로 구성해주세요:\n- 연구 목적\n- 주요 방법론\n- 핵심 결과\n- 의의 및 한계\n\n200자 내외로 작성해주세요.`;
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+    const data = await res.json();
+    const text = (data.content || []).map(c => c.text || '').join('');
+    if (!text) throw new Error('empty');
+    document.getElementById('f-summary').value = text;
+    status.className = 'status-msg ok';
+    status.textContent = '✓ 요약 생성 완료';
+  } catch(e) {
+    status.className = 'status-msg err';
+    status.textContent = '생성 실패. 요약을 직접 입력해주세요.';
+  }
+  btn.disabled = false;
+}
+
+load();
+</script>
+</body>
+</html>
