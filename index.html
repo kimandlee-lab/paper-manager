@@ -9,211 +9,87 @@
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
-    --bg: #f9f8f5;
-    --surface: #ffffff;
-    --surface2: #f1efe8;
-    --border: rgba(0,0,0,0.1);
-    --border2: rgba(0,0,0,0.18);
-    --text: #1a1a1a;
-    --text2: #5f5e5a;
-    --text3: #999;
-    --accent: #3c3489;
-    --accent-bg: #eeedfe;
-    --accent-text: #3c3489;
-    --danger: #a32d2d;
-    --danger-bg: #fcebeb;
-    --success: #3b6d11;
-    --radius: 10px;
-    --radius-sm: 6px;
+    --bg: #f9f8f5; --surface: #ffffff; --surface2: #f1efe8;
+    --border: rgba(0,0,0,0.1); --border2: rgba(0,0,0,0.18);
+    --text: #1a1a1a; --text2: #5f5e5a; --text3: #999;
+    --accent: #3c3489; --accent-bg: #eeedfe; --accent-text: #3c3489;
+    --danger: #a32d2d; --danger-bg: #fcebeb; --success: #3b6d11;
+    --radius: 10px; --radius-sm: 6px;
   }
-  body {
-    font-family: 'Noto Sans KR', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    font-size: 14px;
-    line-height: 1.6;
-  }
-  header {
-    background: var(--surface);
-    border-bottom: 0.5px solid var(--border);
-    padding: 0 24px;
-    height: 56px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    position: sticky;
-    top: 0;
-    z-index: 10;
-  }
+  body { font-family: 'Noto Sans KR', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; font-size: 14px; line-height: 1.6; }
+  header { background: var(--surface); border-bottom: 0.5px solid var(--border); padding: 0 24px; height: 56px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 10; }
   header h1 { font-size: 15px; font-weight: 500; }
-  .tab-row {
-    display: flex;
-    gap: 4px;
-  }
-  .tab {
-    font-size: 13px;
-    padding: 6px 14px;
-    border-radius: var(--radius-sm);
-    border: 0.5px solid transparent;
-    cursor: pointer;
-    background: none;
-    color: var(--text2);
-    font-family: inherit;
-    transition: background 0.15s;
-  }
+  .tab-row { display: flex; gap: 4px; }
+  .tab { font-size: 13px; padding: 6px 14px; border-radius: var(--radius-sm); border: 0.5px solid transparent; cursor: pointer; background: none; color: var(--text2); font-family: inherit; transition: background 0.15s; }
   .tab:hover { background: var(--surface2); }
-  .tab.active {
-    background: var(--accent-bg);
-    color: var(--accent-text);
-    border-color: rgba(83,74,183,0.2);
-    font-weight: 500;
-  }
+  .tab.active { background: var(--accent-bg); color: var(--accent-text); border-color: rgba(83,74,183,0.2); font-weight: 500; }
   main { max-width: 720px; margin: 0 auto; padding: 24px 16px; }
-  .stat-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    margin-bottom: 20px;
-  }
-  .stat {
-    background: var(--surface);
-    border: 0.5px solid var(--border);
-    border-radius: var(--radius);
-    padding: 14px;
-    text-align: center;
-  }
+  .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+  .stat { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 14px; text-align: center; }
   .stat-num { font-size: 24px; font-weight: 500; }
   .stat-label { font-size: 11px; color: var(--text3); margin-top: 2px; }
-  .search-box {
-    width: 100%;
-    padding: 10px 14px;
-    border: 0.5px solid var(--border2);
-    border-radius: var(--radius);
-    font-size: 13px;
-    font-family: inherit;
-    background: var(--surface);
-    color: var(--text);
-    margin-bottom: 16px;
-    outline: none;
-  }
+  .search-box { width: 100%; padding: 10px 14px; border: 0.5px solid var(--border2); border-radius: var(--radius); font-size: 13px; font-family: inherit; background: var(--surface); color: var(--text); margin-bottom: 16px; outline: none; }
   .search-box:focus { border-color: var(--accent); }
-  .paper-card {
-    background: var(--surface);
-    border: 0.5px solid var(--border);
-    border-radius: var(--radius);
-    padding: 16px;
-    margin-bottom: 10px;
-    transition: border-color 0.15s;
-  }
+  .paper-card { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 10px; transition: border-color 0.15s; }
   .paper-card:hover { border-color: var(--border2); }
   .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
   .card-title { font-size: 14px; font-weight: 500; flex: 1; }
   .card-meta { font-size: 11px; color: var(--text3); margin-top: 3px; }
-  .card-actions { display: flex; gap: 6px; flex-shrink: 0; }
-  .btn-icon {
-    font-size: 12px;
-    padding: 4px 10px;
-    border-radius: var(--radius-sm);
-    border: 0.5px solid var(--border2);
-    background: none;
-    color: var(--text2);
-    cursor: pointer;
-    font-family: inherit;
-    transition: background 0.15s;
-  }
+  .card-actions { display: flex; gap: 6px; flex-shrink: 0; flex-wrap: wrap; }
+  .btn-icon { font-size: 12px; padding: 4px 10px; border-radius: var(--radius-sm); border: 0.5px solid var(--border2); background: none; color: var(--text2); cursor: pointer; font-family: inherit; transition: background 0.15s; }
   .btn-icon:hover { background: var(--surface2); }
   .btn-icon.danger { color: var(--danger); border-color: rgba(163,45,45,0.25); }
   .btn-icon.danger:hover { background: var(--danger-bg); }
   .btn-icon.primary { background: var(--accent-bg); color: var(--accent-text); border-color: rgba(83,74,183,0.2); }
   .tags { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 4px; }
-  .tag {
-    font-size: 11px;
-    padding: 2px 8px;
-    border-radius: 99px;
-    background: var(--surface2);
-    color: var(--text2);
-  }
-  .summary-box {
-    margin-top: 10px;
-    background: var(--surface2);
-    border-radius: var(--radius-sm);
-    padding: 10px 12px;
-    font-size: 12px;
-    color: var(--text2);
-    line-height: 1.7;
-  }
+  .tag { font-size: 11px; padding: 2px 8px; border-radius: 99px; background: var(--surface2); color: var(--text2); }
+  .summary-box { margin-top: 10px; background: var(--surface2); border-radius: var(--radius-sm); padding: 10px 12px; font-size: 12px; color: var(--text2); line-height: 1.7; }
   .card-date { font-size: 11px; color: var(--text3); margin-top: 8px; }
-  .empty {
-    text-align: center;
-    padding: 48px 16px;
-    color: var(--text3);
-    font-size: 13px;
-  }
+  .empty { text-align: center; padding: 48px 16px; color: var(--text3); font-size: 13px; }
   .empty-icon { font-size: 32px; margin-bottom: 10px; }
-  .form-card {
-    background: var(--surface);
-    border: 0.5px solid var(--border);
+  .form-card { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 20px; }
+
+  /* 드래그앤드롭 영역 */
+  .drop-zone {
+    border: 1.5px dashed var(--border2);
     border-radius: var(--radius);
-    padding: 20px;
-  }
-  .form-label {
-    font-size: 11px;
-    color: var(--text2);
-    margin-top: 14px;
-    margin-bottom: 4px;
-  }
-  .form-label:first-child { margin-top: 0; }
-  input[type=text], input[type=number], input[type=url], textarea {
-    width: 100%;
-    padding: 8px 12px;
-    border: 0.5px solid var(--border2);
-    border-radius: var(--radius-sm);
-    font-size: 13px;
-    font-family: inherit;
+    padding: 28px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-bottom: 20px;
     background: var(--surface);
-    color: var(--text);
-    outline: none;
-    transition: border-color 0.15s;
   }
+  .drop-zone:hover, .drop-zone.drag-over {
+    border-color: var(--accent);
+    background: var(--accent-bg);
+  }
+  .drop-zone-icon { font-size: 28px; margin-bottom: 8px; }
+  .drop-zone-text { font-size: 13px; color: var(--text2); }
+  .drop-zone-sub { font-size: 11px; color: var(--text3); margin-top: 4px; }
+
+  .divider { display: flex; align-items: center; gap: 12px; margin: 20px 0; color: var(--text3); font-size: 11px; }
+  .divider::before, .divider::after { content: ''; flex: 1; height: 0.5px; background: var(--border); }
+
+  .form-label { font-size: 11px; color: var(--text2); margin-top: 14px; margin-bottom: 4px; }
+  .form-label:first-child { margin-top: 0; }
+  input[type=text], input[type=number], input[type=url], textarea { width: 100%; padding: 8px 12px; border: 0.5px solid var(--border2); border-radius: var(--radius-sm); font-size: 13px; font-family: inherit; background: var(--surface); color: var(--text); outline: none; transition: border-color 0.15s; }
   input:focus, textarea:focus { border-color: var(--accent); }
   textarea { resize: vertical; min-height: 100px; line-height: 1.6; }
   .form-row { display: flex; gap: 10px; }
   .form-row > * { flex: 1; }
   .btn-row { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
-  .btn-main {
-    padding: 9px 18px;
-    border-radius: var(--radius-sm);
-    border: none;
-    background: var(--accent);
-    color: #fff;
-    font-size: 13px;
-    font-family: inherit;
-    font-weight: 500;
-    cursor: pointer;
-    transition: opacity 0.15s;
-  }
+  .btn-main { padding: 9px 18px; border-radius: var(--radius-sm); border: none; background: var(--accent); color: #fff; font-size: 13px; font-family: inherit; font-weight: 500; cursor: pointer; transition: opacity 0.15s; }
   .btn-main:hover { opacity: 0.85; }
   .btn-main:disabled { opacity: 0.5; cursor: not-allowed; }
-  .btn-sub {
-    padding: 9px 18px;
-    border-radius: var(--radius-sm);
-    border: 0.5px solid var(--border2);
-    background: none;
-    color: var(--text2);
-    font-size: 13px;
-    font-family: inherit;
-    cursor: pointer;
-    transition: background 0.15s;
-  }
+  .btn-sub { padding: 9px 18px; border-radius: var(--radius-sm); border: 0.5px solid var(--border2); background: none; color: var(--text2); font-size: 13px; font-family: inherit; cursor: pointer; transition: background 0.15s; }
   .btn-sub:hover { background: var(--surface2); }
   .status-msg { font-size: 12px; margin-top: 10px; color: var(--text2); }
   .status-msg.ok { color: var(--success); }
   .status-msg.err { color: var(--danger); }
   @media (max-width: 480px) {
-    .stat-grid { grid-template-columns: repeat(3, 1fr); }
-    .card-actions { flex-direction: column; }
     .form-row { flex-direction: column; }
+    .card-actions { flex-direction: row; }
   }
 </style>
 </head>
@@ -234,10 +110,21 @@
   </div>
 
   <div id="view-add" style="display:none;">
+
+    <!-- 드래그앤드롭 영역 -->
+    <div class="drop-zone" id="drop-zone" onclick="document.getElementById('pdf-input').click()">
+      <div class="drop-zone-icon">📎</div>
+      <div class="drop-zone-text">PDF를 여기에 드래그하거나 클릭해서 선택</div>
+      <div class="drop-zone-sub">논문 PDF를 올리면 제목·저자·연도·요약을 자동으로 채워드려요</div>
+    </div>
+    <input type="file" id="pdf-input" accept="application/pdf" style="display:none;" onchange="handleFileSelect(this.files[0])" />
+    <div class="status-msg" id="pdf-status"></div>
+
+    <div class="divider">또는 직접 입력</div>
+
     <div class="form-card">
       <div class="form-label">제목 *</div>
       <input type="text" id="f-title" placeholder="논문 제목을 입력하세요" />
-
       <div class="form-row">
         <div>
           <div class="form-label">저자</div>
@@ -248,18 +135,14 @@
           <input type="number" id="f-year" placeholder="2024" style="width:100%;" />
         </div>
       </div>
-
       <div class="form-label">태그 (쉼표로 구분)</div>
       <input type="text" id="f-tags" placeholder="머신러닝, NLP, 딥러닝" />
-
       <div class="form-label">Google Drive 링크</div>
       <input type="url" id="f-link" placeholder="https://drive.google.com/..." />
-
       <div class="form-label">요약</div>
-      <textarea id="f-summary" placeholder="요약을 직접 입력하거나, 아래 AI 요약 생성 버튼을 눌러보세요."></textarea>
-
+      <textarea id="f-summary" placeholder="PDF를 올리면 자동으로 채워지거나, 직접 입력하세요."></textarea>
       <div class="btn-row">
-        <button class="btn-sub" onclick="generateSummary()" id="btn-gen">✦ AI 요약 생성</button>
+        <button class="btn-sub" onclick="generateSummaryFromTitle()" id="btn-gen">✦ 제목으로 AI 요약</button>
         <button class="btn-main" onclick="savePaper()">저장</button>
         <button class="btn-sub" onclick="cancelEdit()">취소</button>
       </div>
@@ -268,19 +151,19 @@
   </div>
 </main>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
 const DB_KEY = 'paper-manager-v1';
 let papers = [];
 let editId = null;
 
+pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
 function load() {
   try { papers = JSON.parse(localStorage.getItem(DB_KEY) || '[]'); } catch(e) { papers = []; }
   renderList(); renderStats();
 }
-
-function save() {
-  localStorage.setItem(DB_KEY, JSON.stringify(papers));
-}
+function save() { localStorage.setItem(DB_KEY, JSON.stringify(papers)); }
 
 function switchTab(t) {
   document.getElementById('view-list').style.display = t === 'list' ? '' : 'none';
@@ -294,12 +177,10 @@ function clearForm() {
   editId = null;
   ['f-title','f-author','f-year','f-tags','f-link','f-summary'].forEach(id => document.getElementById(id).value = '');
   document.getElementById('gen-status').textContent = '';
+  document.getElementById('pdf-status').textContent = '';
 }
 
-function cancelEdit() {
-  clearForm();
-  switchTab('list');
-}
+function cancelEdit() { clearForm(); switchTab('list'); }
 
 function renderStats() {
   const tags = new Set(papers.flatMap(p => p.tags));
@@ -314,8 +195,7 @@ function renderStats() {
 function renderList() {
   const q = document.getElementById('search-input').value.toLowerCase();
   const filtered = papers.filter(p =>
-    !q ||
-    p.title.toLowerCase().includes(q) ||
+    !q || p.title.toLowerCase().includes(q) ||
     (p.author || '').toLowerCase().includes(q) ||
     p.tags.some(t => t.toLowerCase().includes(q))
   );
@@ -358,11 +238,8 @@ function savePaper() {
     summary: document.getElementById('f-summary').value.trim(),
     date: new Date().toLocaleDateString('ko-KR')
   };
-  if (editId) {
-    papers = papers.map(p => p.id === editId ? paper : p);
-  } else {
-    papers.unshift(paper);
-  }
+  if (editId) { papers = papers.map(p => p.id === editId ? paper : p); }
+  else { papers.unshift(paper); }
   save(); renderStats(); clearForm(); switchTab('list'); renderList();
 }
 
@@ -385,7 +262,74 @@ function deletePaper(id) {
   save(); renderStats(); renderList();
 }
 
-async function generateSummary() {
+// PDF 텍스트 추출
+async function extractTextFromPDF(file) {
+  const arrayBuffer = await file.arrayBuffer();
+  const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+  let text = '';
+  const maxPages = Math.min(pdf.numPages, 4);
+  for (let i = 1; i <= maxPages; i++) {
+    const page = await pdf.getPage(i);
+    const content = await page.getTextContent();
+    text += content.items.map(item => item.str).join(' ') + '\n';
+  }
+  return text.trim();
+}
+
+// PDF 드래그앤드롭 처리
+const dropZone = document.getElementById('drop-zone');
+dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+dropZone.addEventListener('drop', e => {
+  e.preventDefault();
+  dropZone.classList.remove('drag-over');
+  const file = e.dataTransfer.files[0];
+  if (file && file.type === 'application/pdf') handleFileSelect(file);
+  else alert('PDF 파일만 올려주세요.');
+});
+
+async function handleFileSelect(file) {
+  if (!file) return;
+  const status = document.getElementById('pdf-status');
+  status.className = 'status-msg';
+  status.textContent = '⏳ PDF 읽는 중...';
+  try {
+    const text = await extractTextFromPDF(file);
+    status.textContent = '⏳ AI가 논문 정보 추출 중...';
+    const prompt = `다음은 학술 논문 PDF에서 추출한 텍스트입니다. 아래 JSON 형식으로만 응답해주세요. 다른 텍스트는 절대 포함하지 마세요.
+
+{"title":"논문 제목","author":"저자명 (Last et al. 형식)","year":"출판연도(숫자만)","tags":"태그1,태그2,태그3","summary":"연구목적/방법론/핵심결과/한계를 포함한 200자 내외 한국어 요약"}
+
+논문 텍스트:
+${text.slice(0, 3000)}`;
+
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+    const data = await res.json();
+    const raw = (data.content || []).map(c => c.text || '').join('').trim();
+    const clean = raw.replace(/```json|```/g, '').trim();
+    const info = JSON.parse(clean);
+    document.getElementById('f-title').value = info.title || '';
+    document.getElementById('f-author').value = info.author || '';
+    document.getElementById('f-year').value = info.year || '';
+    document.getElementById('f-tags').value = info.tags || '';
+    document.getElementById('f-summary').value = info.summary || '';
+    status.className = 'status-msg ok';
+    status.textContent = '✓ 자동 입력 완료! 내용을 확인하고 저장하세요.';
+  } catch(e) {
+    status.className = 'status-msg err';
+    status.textContent = '자동 추출 실패. 직접 입력해주세요.';
+  }
+}
+
+async function generateSummaryFromTitle() {
   const title = document.getElementById('f-title').value.trim();
   const author = document.getElementById('f-author').value.trim();
   if (!title) { alert('먼저 제목을 입력해주세요.'); return; }
@@ -399,11 +343,7 @@ async function generateSummary() {
     const res = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        model: 'claude-sonnet-4-20250514',
-        max_tokens: 1000,
-        messages: [{ role: 'user', content: prompt }]
-      })
+      body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: 1000, messages: [{ role: 'user', content: prompt }] })
     });
     const data = await res.json();
     const text = (data.content || []).map(c => c.text || '').join('');
@@ -413,7 +353,7 @@ async function generateSummary() {
     status.textContent = '✓ 요약 생성 완료';
   } catch(e) {
     status.className = 'status-msg err';
-    status.textContent = '생성 실패. 요약을 직접 입력해주세요.';
+    status.textContent = '생성 실패. 직접 입력해주세요.';
   }
   btn.disabled = false;
 }
